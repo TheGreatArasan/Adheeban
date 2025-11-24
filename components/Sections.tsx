@@ -1,7 +1,13 @@
-
 import React from 'react';
 import { Smartphone, Cpu, Save, BatteryCharging, ExternalLink, Linkedin, Award, Briefcase, MapPin, Phone, Mail } from 'lucide-react';
 import { SERVICES, PROJECTS, BUSINESS_INFO } from '../constants';
+
+// --- Helper for WhatsApp ---
+const openWhatsApp = (message: string) => {
+  const phone = BUSINESS_INFO.contact.phone.replace(/[^0-9]/g, '');
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+};
 
 // --- Hero Section ---
 export const Hero: React.FC = () => (
@@ -57,7 +63,10 @@ export const ServicesSection: React.FC = () => (
             <h3 className="text-xl font-bold text-ait-dark mb-3">{service.title}</h3>
             <p className="text-slate-500 mb-4 h-12">{service.description}</p>
             <p className="text-sm font-semibold text-ait-blue">{service.priceRange}</p>
-            <button className="mt-6 w-full py-2 border border-ait-dark text-ait-dark rounded-lg hover:bg-ait-dark hover:text-white transition-colors text-sm font-medium">
+            <button 
+              onClick={() => openWhatsApp(`Hi AIT, I would like to book a service: ${service.title}`)}
+              className="mt-6 w-full py-2 border border-ait-dark text-ait-dark rounded-lg hover:bg-ait-dark hover:text-white transition-colors text-sm font-medium"
+            >
               Book Service
             </button>
           </div>
@@ -161,7 +170,10 @@ export const FounderAndFooter: React.FC = () => (
               <span>{BUSINESS_INFO.contact.email}</span>
             </li>
             <li className="pt-2">
-              <button className="w-full py-2 bg-green-600 hover:bg-green-700 text-white rounded-md font-medium transition-colors">
+              <button 
+                onClick={() => openWhatsApp("Hi AIT, I have a query regarding your services.")}
+                className="w-full py-2 bg-green-600 hover:bg-green-700 text-white rounded-md font-medium transition-colors"
+              >
                 Chat on WhatsApp
               </button>
             </li>

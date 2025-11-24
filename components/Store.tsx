@@ -1,7 +1,6 @@
-
 import React, { useState } from 'react';
 import { ShoppingCart, Filter, Star } from 'lucide-react';
-import { PRODUCTS } from '../constants';
+import { PRODUCTS, BUSINESS_INFO } from '../constants';
 import { Category, Product } from '../types';
 
 const Store: React.FC = () => {
@@ -18,7 +17,8 @@ const Store: React.FC = () => {
 
   const handleBuyNow = (product: Product) => {
     const message = `Hi AIT, I am interested in buying *${product.name}* (Price: ₹${product.price}). Is it available?`;
-    const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+    const phone = BUSINESS_INFO.contact.phone.replace(/[^0-9]/g, '');
+    const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 

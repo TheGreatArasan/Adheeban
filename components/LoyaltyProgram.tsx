@@ -1,7 +1,6 @@
-
 import React from 'react';
 import { Award, Crown, Shield, Star, Gift, ChevronRight } from 'lucide-react';
-import { LOYALTY_TIERS } from '../constants';
+import { LOYALTY_TIERS, BUSINESS_INFO } from '../constants';
 
 const LoyaltyProgram: React.FC = () => {
   // Mock user progress
@@ -24,6 +23,12 @@ const LoyaltyProgram: React.FC = () => {
       case 'Crown': return <Crown size={24} />;
       default: return <Star size={24} />;
     }
+  };
+
+  const handleRedeem = () => {
+    const phone = BUSINESS_INFO.contact.phone.replace(/[^0-9]/g, '');
+    const message = `Hi AIT, I would like to redeem my loyalty points (Current Balance: ${currentPoints}).`;
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
@@ -86,7 +91,10 @@ const LoyaltyProgram: React.FC = () => {
                     </li>
                   ))}
                 </ul>
-                <button className="w-full mt-6 py-2.5 border-2 border-dashed border-ait-blue text-ait-blue rounded-lg font-bold hover:bg-ait-blue hover:text-white transition-colors">
+                <button 
+                  onClick={handleRedeem}
+                  className="w-full mt-6 py-2.5 border-2 border-dashed border-ait-blue text-ait-blue rounded-lg font-bold hover:bg-ait-blue hover:text-white transition-colors"
+                >
                   Redeem Points
                 </button>
               </div>

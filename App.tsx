@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ShoppingBag } from 'lucide-react';
 import Store from './components/Store';
@@ -30,6 +29,7 @@ const App: React.FC = () => {
     { name: 'Rewards', href: '#loyalty' },
     { name: 'Projects', href: '#portfolio' },
     { name: 'About', href: '#about' },
+    { name: 'Contact', href: '#contact' },
   ];
 
   return (
